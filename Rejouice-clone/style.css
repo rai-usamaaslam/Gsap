@@ -1,13 +1,46 @@
-*{
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 html,
-body{
+body {
   height: 100%;
   width: 100%;
 }
-body{
-  background-color: #0000;
+#main {
+  height: 100%;
+  width: 100%;
+}
+#page1 {
+  height: 100vh;
+  width: 100%;
+}
+#page1 video {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  position:absolute;
+}
+#page1-content {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  background-color: rgba(0, 0, 0, 0.982);
+  z-index: 2;
+  color: #ffff;
+}
+nav{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: aquamarine;
+  padding: 2vw 3vw;
+}
+
+nav h3{
+  font-size: 1.4vw;
+}
+nav h4{
+  font-size: 1.2vw;
 }
