@@ -10,8 +10,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family:'Light';
-
+  font-family: "Light";
 }
 html,
 body {
@@ -23,7 +22,6 @@ body {
   width: 100%;
 }
 #page1 {
-
   height: 100vh;
   width: 100%;
   overflow: hidden;
@@ -33,28 +31,26 @@ body {
   height: 100%;
   width: 100%;
   object-fit: cover;
-  position:absolute;
+  position: absolute;
 }
 #cursor {
   height: 7.5vw;
   width: 7.5vw;
-  background-color: #FF5F38;
+  background-color: #ff5f38;
   border-radius: 50%;
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 11;
+  z-index: 9;
 
   display: flex;
   align-items: center;
   justify-content: center;
-
-  transform: translate(-50%, -50%);
   pointer-events: none;
 }
-#cursor h5{
+#cursor h5 {
   font-size: 1.15vw;
-  font-family: 'Light';
+  font-family: "Light";
   font-weight: 500;
 }
 #page1-content {
@@ -66,39 +62,71 @@ body {
   align-items: center;
   flex-direction: column;
   justify-content: space-between;
-
 }
-nav{
-display: flex;
-align-items: center;
-justify-content: space-between;
-width: 100%;
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
   padding: 2vw 3vw;
   color: #ffff;
 }
 
-nav h3{
+nav h3 {
   font-size: 1.4vw;
   font-weight: 400;
 }
-nav h4{
+nav h4 {
   font-size: 1.2vw;
 }
-#page1-content h1{
-  font-family: 'Regular';
+#page1-content h1 {
+  font-family: "Regular";
   font-size: 27vw;
   font-weight: 100;
   line-height: 27vw;
 }
 
-#page1-content h1 span{
-  font-family: 'Regular';
+#page1-content h1 span {
+  font-family: "Regular";
 
   color: #ffffffb3;
 }
 
-#page2{
-  height: 100%;
+#page2 {
+  min-height: 100vh;
   width: 100%;
-  background-color: bisque;
+  position: relative;
+  padding: 5vw 2.8vw;
+  background-color: #fff;
+
+  color: #111;
+}
+
+.page2-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 1.2vw;
+  border-bottom: 1px solid #00000092;
+  margin-bottom: 1vw;
+
+}
+
+.page2-top h3 {
+  font-family: "Light";
+  font-size: 1.7vw;
+  font-weight: 500;
+}
+.page2-top h4 {
+  font-size: 1.7vw;
+  font-weight: 500;
+}
+.elem {
+
+  overflow: hidden;
+  margin-top: 0;
+}
+.elem h1 {
+  font-size: 4.2vw;
+  font-weight: 500;
 }
