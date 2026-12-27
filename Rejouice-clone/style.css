@@ -1,7 +1,17 @@
+@font-face {
+  font-family: Regular;
+  src: url(./Rejouice-Regular.ttf);
+}
+@font-face {
+  font-family: Light;
+  src: url(./Rejouice-Light.ttf);
+}
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family:'Light';
+
 }
 html,
 body {
@@ -13,34 +23,82 @@ body {
   width: 100%;
 }
 #page1 {
+
   height: 100vh;
   width: 100%;
+  overflow: hidden;
 }
+
 #page1 video {
   height: 100%;
   width: 100%;
   object-fit: cover;
   position:absolute;
 }
+#cursor {
+  height: 7.5vw;
+  width: 7.5vw;
+  background-color: #FF5F38;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 11;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#cursor h5{
+  font-size: 1.15vw;
+  font-family: 'Light';
+  font-weight: 500;
+}
 #page1-content {
   height: 100%;
   width: 100%;
   position: relative;
-  background-color: rgba(0, 0, 0, 0.982);
-  z-index: 2;
-  color: #ffff;
-}
-nav{
+  z-index: 10;
   display: flex;
   align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  background-color: aquamarine;
+
+}
+nav{
+display: flex;
+align-items: center;
+justify-content: space-between;
+width: 100%;
   padding: 2vw 3vw;
+  color: #ffff;
 }
 
 nav h3{
   font-size: 1.4vw;
+  font-weight: 400;
 }
 nav h4{
   font-size: 1.2vw;
+}
+#page1-content h1{
+  font-family: 'Regular';
+  font-size: 27vw;
+  font-weight: 100;
+  line-height: 27vw;
+}
+
+#page1-content h1 span{
+  font-family: 'Regular';
+
+  color: #ffffffb3;
+}
+
+#page2{
+  height: 100%;
+  width: 100%;
+  background-color: bisque;
 }
