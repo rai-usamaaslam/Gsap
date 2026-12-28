@@ -1,10 +1,12 @@
+import LandingPage from './components/LandingPage'
 import Navbar from './components/Navbar'
 
 
 const App = () => {
   return (
-    <div>
-      <Navbar/>
+    <div className='w-full h-full'>
+      <Navbar />
+      <LandingPage/>
     </div>
   )
 }
