@@ -5,7 +5,7 @@ import Navbar from './components/Navbar'
 
 const App = () => {
   return (
-    <div className='w-full h-full'>
+    <div className='w-full min-h-screen'>
       <Navbar />
       <LandingPage />
        <Marquee/>
