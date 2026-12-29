@@ -1,4 +1,5 @@
 import LandingPage from './components/LandingPage'
+import Marquee from './components/Marquee'
 import Navbar from './components/Navbar'
 
 
@@ -6,7 +7,8 @@ const App = () => {
   return (
     <div className='w-full h-full'>
       <Navbar />
-      <LandingPage/>
+      <LandingPage />
+       <Marquee/>
     </div>
   )
 }
