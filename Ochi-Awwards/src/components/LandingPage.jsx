@@ -3,7 +3,10 @@ import{ motion } from 'framer-motion'
 const LandingPage = () => {
 
   return (
-    <div className="w-full h-screen pt-1">
+    <div data-scroll
+      data-scroll-section
+      data-scroll-speed="-.3"
+      className="w-full h-screen pt-1">
       <div className="textstructure mt-40 px-20">
         {["WE CREATE", "Eye-Opening", "Presentations"].map((items, index) => {
           return (
