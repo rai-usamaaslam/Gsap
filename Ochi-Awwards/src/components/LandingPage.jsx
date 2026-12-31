@@ -5,15 +5,12 @@ const LandingPage = () => {
       <div className="textstructure mt-40 px-20">
         {["WE CREATE", "Eye-Opening", "Presentations"].map((items, index) => {
           return (
-            <div className="maskers">
+            <div key={index} className="maskers">
               <div className="w-fit flex items-end ">
                 {index === 1 && (
                   <div className=" mr-[1vw] w-[8vw] h-[5.7vw] relative top-[1.4vw] bg-amber-500 rounded-md"></div>
                 )}
-                <h1
-                  key={index}
-                  className="pt-[1.4vw] -mb-[1vw] uppercase text-[7.5vw] leading-[.75] font-bold"
-                >
+                <h1 className="pt-[1.4vw] -mb-[1vw] uppercase text-[7.5vw] leading-[.75] font-bold">
                   {items}
                 </h1>
               </div>

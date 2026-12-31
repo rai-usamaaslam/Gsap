@@ -10,7 +10,9 @@ const Featured = () => {
       <div className="cards w-full flex gap-10 mt-10 px-20">
         <div className="card-container w-1/2  h-[80vh]  relative">
           <h1 className="absolute left-full -translate-x-1/2 -translate-y-1/2 top-1/2 leading-none tracking-tight z-[9] text-8xl font-semibold text-[#CDEA68]">
-            FYDE
+            {"FYDE".split("").map((item, index) => (
+              <span key={index}>{item}</span>
+            ))}
           </h1>
           <div className="card w-full h-full rounded-lg  overflow-hidden">
             <img
@@ -22,7 +24,9 @@ const Featured = () => {
         </div>
         <div className=" relative card-container w-1/2 rounded-lg  h-[80vh]">
           <h1 className="absolute right-full translate-x-1/2 -translate-y-1/2 top-1/2 leading-none tracking-tight z-[9] text-8xl font-semibold text-[#CDEA68] ">
-            VISE
+            {"VISE".split("").map((item, index) => (
+              <span key={index}>{item}</span>
+            ))}
           </h1>
           <div className="card w-full h-full rounded-lg  overflow-hidden">
             <img
