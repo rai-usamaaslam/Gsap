@@ -6,7 +6,6 @@ const Eyes = () => {
     window.addEventListener("mousemove", (e) => {
       let mouseX = e.clientX;
       let mouseY = e.clientY;
-
       let deltaX = mouseX - window.innerWidth / 2;
       let deltaY = mouseY - window.innerHeight / 2;
       var angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI);
@@ -15,7 +14,11 @@ const Eyes = () => {
   });
   return (
     <div className="eyes w-full h-screen overflow-hidden relative">
-      <div className="w-full h-full bg-cover bg-center bg-[url('https://ochi.design/wp-content/uploads/2022/05/Top-Viewbbcbv-1-1440x921.jpg')]"></div>
+      <div
+        data-scroll
+        data-scroll-speed="-.9"
+        className="w-full h-full bg-cover bg-center bg-[url('https://ochi.design/wp-content/uploads/2022/05/Top-Viewbbcbv-1-1440x921.jpg')]"
+      ></div>
       <div className=" flex items-center gap-10 absolute top-1/2 left-1/2 -translate-x-[50%] -translate-y-[50%]">
         <div className=" flex items-center justify-center w-[15vw] h-[15vw] rounded-full bg-zinc-100">
           <div className="relative w-2/3 h-2/3 rounded-full bg-zinc-900 ">
