@@ -1,5 +1,7 @@
 import { IoArrowUpOutline } from "react-icons/io5";
+import{ motion } from 'framer-motion'
 const LandingPage = () => {
+
   return (
     <div className="w-full h-screen pt-1">
       <div className="textstructure mt-40 px-20">
@@ -8,7 +10,12 @@ const LandingPage = () => {
             <div key={index} className="maskers">
               <div className="w-fit flex items-end ">
                 {index === 1 && (
-                  <div className=" mr-[1vw] w-[8vw] h-[5.7vw] relative top-[1.4vw] bg-amber-500 rounded-md"></div>
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: "8vw" }}
+                    transition={{ease:[0.76,0,0.24,1],duration:1}}
+                    className=" mr-[1vw] h-[5.7vw] relative top-[1.4vw] bg-amber-500 rounded-md"
+                  ></motion.div>
                 )}
                 <h1 className="pt-[1.4vw] -mb-[1vw] uppercase text-[7.5vw] leading-[.75] font-bold">
                   {items}
