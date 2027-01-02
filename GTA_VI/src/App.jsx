@@ -4,25 +4,26 @@ import gsap from "gsap";
 import "remixicon/fonts/remixicon.css";
 
 function App() {
-  let [showContent, setShowContent] = useState(false);
+  const [showContent, setShowContent] = useState(false);
+
   useGSAP(() => {
     const tl = gsap.timeline();
 
     tl.to(".vi-mask-group", {
       rotate: 10,
-      duration: 2,
-      ease: "Power4.easeInOut",
+      duration: 1.2,
+      ease: "power4.inOut",
       transformOrigin: "50% 50%",
     }).to(".vi-mask-group", {
       scale: 10,
-      duration: 2,
-      delay: -1.8,
-      ease: "Expo.easeInOut",
+      duration: 1.2,
+      delay: -1,
+      ease: "expo.inOut",
       transformOrigin: "50% 50%",
       opacity: 0,
       onUpdate: function () {
         if (this.progress() >= 0.9) {
-          document.querySelector(".svg").remove();
+          document.querySelector(".svg")?.remove();
           setShowContent(true);
           this.kill();
         }
@@ -36,64 +37,51 @@ function App() {
     gsap.to(".main", {
       scale: 1,
       rotate: 0,
-      duration: 2,
-      delay: "-1",
-      ease: "Expo.easeInOut",
+      duration: 1.2,
+      ease: "expo.inOut",
     });
 
-    gsap.to(".sky", {
-      scale: 1.1,
+    gsap.to(".sky, .bg", {
+      scale: 1,
       rotate: 0,
-      duration: 2,
-      delay: "-.8",
-      ease: "Expo.easeInOut",
-    });
-
-    gsap.to(".bg", {
-      scale: 1.1,
-      rotate: 0,
-      duration: 2,
-      delay: "-.8",
-      ease: "Expo.easeInOut",
+      duration: 1.2,
+      ease: "expo.inOut",
     });
 
     gsap.to(".character", {
-      scale: 1.4,
+      scale: 1.15,
       x: "-50%",
-      bottom: "-25%",
+      bottom: "-10%",
       rotate: 0,
-      duration: 2,
-      delay: "-.8",
-      ease: "Expo.easeInOut",
+      duration: 1.2,
+      ease: "expo.inOut",
     });
 
     gsap.to(".text", {
       scale: 1,
       rotate: 0,
-      duration: 2,
-      delay: "-.8",
-      ease: "Expo.easeInOut",
+      duration: 1.2,
+      ease: "expo.inOut",
     });
 
     const main = document.querySelector(".main");
 
-    main?.addEventListener("mousemove", function (e) {
-      const xMove = (e.clientX / window.innerWidth - 0.5) * 40;
-      gsap.to(".main .text", {
-        x: `${xMove * 0.4}%`,
-      });
-      gsap.to(".sky", {
-        x: xMove,
-      });
-      gsap.to(".bg", {
-        x: xMove * 1.7,
-      });
-    });
+    const handleMouseMove = (e) => {
+      const xMove = (e.clientX / window.innerWidth - 0.5) * 25;
+
+      gsap.to(".main .text", { x: `${xMove * 0.4}%` });
+      gsap.to(".sky", { x: xMove });
+      gsap.to(".bg", { x: xMove * 1.3 });
+    };
+
+    main?.addEventListener("mousemove", handleMouseMove);
+
+    return () => main?.removeEventListener("mousemove", handleMouseMove);
   }, [showContent]);
 
   return (
     <>
-      <div className="svg flex items-center justify-center fixed top-0 left-0 z-[100] w-full h-screen overflow-hidden bg-[#000]">
+      <div className="svg fixed inset-0 z-[100] flex h-screen w-full items-center justify-center overflow-hidden bg-black">
         <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
           <defs>
             <mask id="viMask">
@@ -122,91 +110,109 @@ function App() {
           />
         </svg>
       </div>
+
       {showContent && (
-        <div className="main w-full rotate-[-10deg] scale-[1.7]">
-          <div className="landing overflow-hidden relative w-full h-screen bg-black">
-            <div className="navbar absolute top-0 left-0 z-[10] w-full py-10 px-10">
-              <div className="logo flex gap-7">
+        <div className="main w-full rotate-[-10deg] scale-[1.4]">
+          <div className="landing relative h-screen w-full overflow-hidden bg-black">
+            <div className="navbar absolute left-0 top-0 z-10 flex w-full items-center justify-between px-8 py-6 md:px-10 md:py-8">
+              <div className="logo flex items-center gap-5 md:gap-7">
                 <div className="lines flex flex-col gap-[5px]">
-                  <div className="line w-15 h-2 bg-white"></div>
-                  <div className="line w-8 h-2 bg-white"></div>
-                  <div className="line w-5 h-2 bg-white"></div>
+                  <div className="line h-1.5 w-12 bg-white md:w-15"></div>
+                  <div className="line h-1.5 w-8 bg-white"></div>
+                  <div className="line h-1.5 w-5 bg-white"></div>
                 </div>
-                <h3 className="text-4xl -mt-[8px] leading-none text-white">
+                <h3 className="text-3xl leading-none text-white md:text-4xl">
                   Rockstar
                 </h3>
               </div>
             </div>
 
-            <div className="imagesdiv relative overflow-hidden w-full h-screen">
+            <div className="imagesdiv relative h-screen w-full overflow-hidden">
               <img
-                className="absolute sky scale-[1.5] rotate-[-20deg] top-0 left-0 w-full h-full object-cover"
+                className="sky absolute left-0 top-0 h-full w-full scale-[1.4] rotate-[-20deg] object-cover"
                 src="./sky.png"
                 alt=""
               />
+
               <img
-                className="absolute scale-[1.8] rotate-[-3deg] bg top-0 left-0 w-full h-full object-cover"
+                className="bg absolute left-0 top-0 h-full w-full scale-[1.6] rotate-[-3deg] object-cover"
                 src="./bg.png"
                 alt=""
               />
-              <div className="text text-white flex flex-col gap-3 absolute top-20 left-1/2 -translate-x-1/2 scale-[1.4] rotate-[-10deg]">
-                <h1 className="text-[12rem] leading-none -ml-40">grand</h1>
-                <h1 className="text-[12rem] leading-none ml-20">theft</h1>
-                <h1 className="text-[12rem] leading-none -ml-40">auto</h1>
+
+              <div className="text absolute left-1/2 top-[16%] flex -translate-x-1/2 flex-col gap-1 text-white md:top-[12%]">
+                <h1 className="ml-[-5rem] text-[10rem] leading-[0.9] md:ml-[-9rem] md:text-[7rem]">
+                  grand
+                </h1>
+                <h1 className="ml-12 text-[10rem] leading-[0.9] md:ml-20 md:text-[7rem]">
+                  theft
+                </h1>
+                <h1 className="ml-[-5rem] text-[10rem] leading-[0.9] md:ml-[-9rem] md:text-[7rem]">
+                  auto
+                </h1>
               </div>
+
               <img
-                className="absolute character -bottom-[150%] left-1/2 -translate-x-1/2  scale-[3] rotate-[-20deg]"
+                className="character absolute bottom-[-150%] left-1/2 z-[5] max-w-[480px] translate-x-1/2 scale-[1.1] rotate-[-20deg] "
                 src="./girlbg.png"
                 alt=""
               />
             </div>
-            <div className="btmbar text-white absolute bottom-0 left-0 w-full py-15 px-10 bg-gradient-to-t from-black to-transparent">
-              <div className="flex gap-4 items-center">
-                <i className="text-4xl ri-arrow-down-line"></i>
-                <h3 className="text-xl font-[Helvetica_Now_Display]">
-                  Scroll Down
-                </h3>
+
+            <div className="btmbar absolute bottom-0 left-0 w-full bg-gradient-to-t from-black to-transparent px-8 py-8 text-white md:px-10 md:py-10">
+              <div className="flex items-center gap-3">
+                <i className="ri-arrow-down-line text-3xl md:text-4xl"></i>
+                <h3 className="text-lg md:text-xl">Scroll Down</h3>
               </div>
+
               <img
-                className="absolute h-[55px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+                className="absolute left-1/2 top-1/2 h-10 -translate-x-1/2 -translate-y-1/2 md:h-[55px] z-[10]"
                 src="./ps5.png"
                 alt=""
               />
             </div>
           </div>
-          <div className="w-full h-screen flex items-center justify-center bg-black">
-            <div className="cntnr flex text-white w-full h-[80%] ">
-              <div className="limg relative w-1/2 h-full">
+
+          <div className="flex min-h-screen w-full items-center justify-center bg-black px-8 py-10 md:px-12">
+            <div className="cntnr flex h-[85%] w-full items-center text-white">
+              <div className="limg relative h-full w-1/2">
                 <img
-                  className="absolute scale-[1.3] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+                  className="absolute left-1/2 top-1/2 w-[90%] -translate-x-1/2 -translate-y-1/2 scale-110 object-contain"
                   src="./imag.png"
                   alt=""
                 />
               </div>
-              <div className="rg w-[30%] py-30">
-                <h1 className="text-8xl">Still Running,</h1>
-                <h1 className="text-8xl">Not Hunting</h1>
-                <p className="mt-10 text-xl font-[Helvetica_Now_Display]">
+
+              <div className="rg w-1/2 px-6 py-8 md:px-10">
+                <h1 className="text-5xl leading-tight md:text-6xl">
+                  Still Running,
+                </h1>
+                <h1 className="text-5xl leading-tight md:text-6xl">
+                  Not Hunting
+                </h1>
+
+                <p className="mt-6 text-base md:text-lg">
                   Lorem ipsum, dolor sit amet consectetur adipisicing elit.
                   Distinctio possimus, asperiores nam, omnis inventore nesciunt
                   a architecto eveniet saepe, ducimus necessitatibus at
                   voluptate.
                 </p>
-                <p className="mt-3 text-xl font-[Helvetica_Now_Display]">
+
+                <p className="mt-3 text-base md:text-lg">
                   Lorem ipsum dolor sit amet consectetur adipisicing elit. At
                   eius illum fugit eligendi nesciunt quia similique velit
                   excepturi soluta tenetur illo repellat consectetur laborum
-                  eveniet eaque, dicta, hic quisquam? Ex cupiditate ipsa nostrum
-                  autem sapiente.
+                  eveniet eaque, dicta, hic quisquam?
                 </p>
-                <p className="mt-10 text-xl font-[Helvetica_Now_Display]">
+
+                <p className="mt-6 text-base md:text-lg">
                   Lorem ipsum dolor sit amet consectetur adipisicing elit. At
                   eius illum fugit eligendi nesciunt quia similique velit
                   excepturi soluta tenetur illo repellat consectetur laborum
-                  eveniet eaque, dicta, hic quisquam? Ex cupiditate ipsa nostrum
-                  autem sapiente.
+                  eveniet eaque.
                 </p>
-                <button className="bg-yellow-500 px-10 py-10 text-black mt-10 text-4xl">
+
+                <button className="mt-7 bg-yellow-500 px-8 py-5 text-2xl text-black md:text-3xl">
                   Download Now
                 </button>
               </div>
